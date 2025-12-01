@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Xavier Institute Leave App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <h1>Xavier Institute of Management and Entrepreneurship</h1>
+      <h2 class="subtitle">Leave Approval System</h2>
+    </header>
+
+    <!-- LOGIN -->
+    <section id="login-section" class="card">
+      <h3>Login</h3>
+      <input id="username" placeholder="Username / Reg No" autocomplete="off" />
+      <input id="password" type="password" placeholder="Password" autocomplete="off" />
+      <div class="row">
+        <button id="loginBtn" class="btn-red">Login</button>
+        <button id="demoClearBtn" class="btn-ghost">Clear Demo Data</button>
+      </div>
+      <p class="muted">Don't have an account? <span id="showRegister" class="linkish">Register here</span></p>
+      <div class="demo-cred">
+        <strong>Demo Credentials</strong>
+        <p>Warden → <b>Warden123</b> / <b>123</b></p>
+        <p>Batch Coordinator → <b>BC</b> / <b>123</b></p>
+      </div>
+    </section>
+
+    <!-- REGISTER -->
+    <section id="register-section" class="card" style="display:none">
+      <h3>Student Registration</h3>
+      <input id="regName" placeholder="Name" autocomplete="off" />
+      <input id="regNo" placeholder="Reg No" autocomplete="off" />
+      <div class="row">
+        <label class="small-inline">Gender:</label>
+        <select id="regGender" class="select-small">
+          <option value="female">Female</option>
+          <option value="male">Male</option>
+        </select>
+      </div>
+      <input id="regPassword" type="password" placeholder="Password" autocomplete="off" />
+      <div class="row">
+        <button id="registerBtn" class="btn-red">Register</button>
+        <button id="backToLogin" class="btn-ghost">Back</button>
+      </div>
+    </section>
+
+    <!-- STUDENT DASHBOARD -->
+    <section id="student-dashboard" class="card" style="display:none">
+      <div class="dash-header">
+        <h3>Welcome, <span id="studentName"></span></h3>
+        <button onclick="logout()" class="btn-red small-btn">Logout</button>
+      </div>
+
+      <div class="tabs">
+        <button onclick="showStudentTab('profile')" class="tab">Profile</button>
+        <button onclick="showStudentTab('request')" class="tab">Request Weekend Permission</button>
+        <button onclick="showStudentTab('history')" class="tab">History</button>
+      </div>
+
+      <div id="profile" class="student-tab">
+        <p><b>Name:</b> <span id="profName"></span></p>
+        <p><b>Reg No:</b> <span id="profReg"></span></p>
+        <p><b>Gender:</b> <span id="profGender"></span></p>
+        <p><b>Remaining Requests This Month:</b> <span id="remainingRequests"></span></p>
+      </div>
+
+      <div id="request" class="student-tab" style="display:none">
+        <p class="muted">Max 2 requests per month</p>
+
+        <label>Out Date & Time</label>
+        <input id="outDate" type="datetime-local" />
+
+        <label>In Date & Time</label>
+        <input id="inDate" type="datetime-local" />
+
+        <input id="roomNo" placeholder="Room Number" />
+        <input id="emergencyContact" placeholder="Emergency Contact" />
+        <textarea id="reason" placeholder="Reason"></textarea>
+
+        <div class="row">
+          <button id="submitRequestBtn" class="btn-red">Submit Request</button>
+        </div>
+      </div>
+
+      <div id="history" class="student-tab" style="display:none">
+        <h4>Your Requests</h4>
+        <table id="historyTable">
+          <thead>
+            <tr>
+              <th>Created</th>
+              <th>Out → In</th>
+              <th>Room</th>
+              <th>Reason</th>
+              <th>Warden</th>
+              <th>BC</th>
+              <th>Gate Pass</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- APPROVAL DASHBOARD (Warden/BC) -->
+    <section id="approval-dashboard" class="card" style="display:none">
+      <div class="dash-header">
+        <h3>Welcome, <span id="approvalName"></span></h3>
+        <button onclick="logout()" class="btn-red small-btn">Logout</button>
+      </div>
+
+      <div class="tabs">
+        <button onclick="showApprovalTab('pending')" class="tab">Pending</button>
+        <button onclick="showApprovalTab('approved')" class="tab">Approved</button>
+        <button onclick="showApprovalTab('rejected')" class="tab">Denied</button>
+      </div>
+
+      <div id="approvalFilters" class="approval-tables">
+        <div id="pending" class="approval-list"></div>
+        <div id="approved" class="approval-list" style="display:none"></div>
+        <div id="rejected" class="approval-list" style="display:none"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal for gate pass -->
+  <div id="modal" class="modal" style="display:none">
+    <div class="modal-content">
+      <span id="modalClose" class="modal-close">&times;</span>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
